@@ -1,0 +1,26 @@
+# Service configuration example
+
+nim_api_key: "${NIM_API_KEY}"
+openrouter_api_key: "${OPENROUTER_API_KEY}"
+
+nim_model: "nvidia/nemotron-3.5-lightning-30b-a3b"
+nim_fallback_models:
+  - "nvidia/nemotron-3.5-lightning-30b-a3b"
+
+openrouter_model: "vendor/model:free"
+openrouter_fallback_models:
+  - "vendor/model:free"
+
+auto_select: true
+probe_ttl_hours: 24.0
+probe_total_cap_seconds: 300.0
+probe_parallel: 4
+probe_limit: 25
+probe_quality: true
+
+health_path: "model_health.json"
+registry_path: "openrouter_registry.json"
+
+host: "0.0.0.0"
+port: 8080
+workers: 1

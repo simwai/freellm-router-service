@@ -1,0 +1,53 @@
+[project]
+name = "freellm-router-service"
+version = "0.1.0"
+description = "HTTP microservice wrapping freellm-router for cross-project LLM fallback routing."
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.25",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "pyyaml>=6.0",
+    "result>=0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "httpx>=0.25",
+    "ruff>=0.17.1",
+    "pyrefly>=1.4.0",
+    "pycycle>=1.4",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pdm.venv]
+enable = true
+prompt = "freellm-router-service"
+
+[tool.pdm.scripts]
+lint = "ruff check src tests"
+format = "ruff format src tests"
+typecheck = "pyrefly check"
+test = "pytest"
+dev = "python -m freellm_router_service.main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+
+[tool.pyrefly]
+project-includes = ["src", "tests"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
